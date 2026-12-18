@@ -352,6 +352,7 @@ async fn patch_preserves_saves_and_swaps_atomically() {
         servers_config_relative: "Config/Servers.ini",
         servers: list,
         selected: &list[0],
+        launch_args: &[],
     })
     .unwrap();
     let PlayPlan::Process { args, program, .. } = &plan;
@@ -586,4 +587,53 @@ fn nested_executable_is_found_without_walking_saves() {
     fs::write(install.join("Saved/SaveGames/FridayNightFights.exe"), b"nope").unwrap();
     let found = launcher_core::find_executable(&install, "FridayNightFights.exe").unwrap();
     assert_eq!(found, nested.join("FridayNightFights.exe"));
+}
+
+#[test]
+fn two_game_split_passes_mode_flags_and_distinct_endpoints() {
+    let catalog = load_catalog(include_str!("../../../config/games.json")).unwrap();
+    let servers = load_servers(include_str!("../../../config/servers.json")).unwrap();
+
+    let arena = catalog.games.iter().find(|g| g.id == "friday-night-fights").unwrap();
+    let tno = catalog.games.iter().find(|g| g.id == "tno-emerald-shroud").unwrap();
+    assert_eq!(arena.name, "Friday Night Fights");
+    assert_eq!(tno.name, "TNO: Isles of the Emerald Shroud");
+    assert_eq!(arena.install_dir_name, tno.install_dir_name);
+    assert_eq!(arena.executable, tno.executable);
+    assert_eq!(arena.launch_args, vec!["-GameMode=Arena".to_string()]);
+    assert_eq!(tno.launch_args, vec!["-GameMode=TNO".to_string()]);
+
+    let arena_servers = &servers[&arena.servers_key];
+    let tno_servers = &servers[&tno.servers_key];
+    assert_eq!(arena_servers[0].port, 7801);
+    assert!(tno_servers.iter().any(|s| s.port == 7800));
+
+    let root = tempfile::tempdir().unwrap();
+    let exe = root.path().join("FridayNightFights.exe");
+    fs::write(&exe, b"#!/bin/sh\nexit 0\n").unwrap();
+
+    let arena_plan = prepare_client_launch(launcher_core::ClientLaunch {
+        install_dir: root.path(),
+        executable_name: "FridayNightFights.exe",
+        servers_config_relative: "Config/Servers.ini",
+        servers: arena_servers,
+        selected: &arena_servers[0],
+        launch_args: &arena.launch_args,
+    })
+    .unwrap();
+    let PlayPlan::Process { args: arena_args, .. } = arena_plan;
+    assert!(arena_args.contains(&"-GameMode=Arena".to_string()));
+    assert_eq!(arena_args[0], "127.0.0.1:7801");
+
+    let tno_plan = prepare_client_launch(launcher_core::ClientLaunch {
+        install_dir: root.path(),
+        executable_name: "FridayNightFights.exe",
+        servers_config_relative: "Config/Servers.ini",
+        servers: tno_servers,
+        selected: &tno_servers[0],
+        launch_args: &tno.launch_args,
+    })
+    .unwrap();
+    let PlayPlan::Process { args: tno_args, .. } = tno_plan;
+    assert!(tno_args.contains(&"-GameMode=TNO".to_string()));
 }

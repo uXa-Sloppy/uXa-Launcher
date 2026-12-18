@@ -55,6 +55,9 @@ pub struct GameDef {
     pub servers_key: String,
     #[serde(default)]
     pub preserve: Vec<String>,
+    /// Extra CLI flags appended when launching this game (e.g. `["-GameMode=Arena"]` or `["-GameMode=TNO"]`).
+    #[serde(default)]
+    pub launch_args: Vec<String>,
     pub source: GameSource,
 }
 

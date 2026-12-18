@@ -15,5 +15,39 @@
       "port": 7777,
       "default": false
     }
+  ],
+  "friday-night-fights-arena": [
+    {
+      "id": "local-arena",
+      "name": "Local Arena (7801)",
+      "host": "127.0.0.1",
+      "port": 7801,
+      "default": true
+    },
+    {
+      "id": "dolmar-arena",
+      "name": "Dolmar's Server (Arena)",
+      "host": "scooter-seventeen.tun.ply.gg",
+      "port": 38455,
+      "default": false,
+      "agentUrl": "https://71.71.45.128:8788"
+    }
+  ],
+  "tno-emerald-shroud": [
+    {
+      "id": "dolmar",
+      "name": "Dolmar's Server",
+      "host": "scooter-seventeen.tun.ply.gg",
+      "port": 38455,
+      "default": true,
+      "agentUrl": "https://71.71.45.128:8788"
+    },
+    {
+      "id": "local-tno",
+      "name": "Local TNO (7800)",
+      "host": "127.0.0.1",
+      "port": 7800,
+      "default": false
+    }
   ]
 }
