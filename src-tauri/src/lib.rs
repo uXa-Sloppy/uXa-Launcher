@@ -638,6 +638,7 @@ async fn play(
         servers_config_relative: relative,
         servers: &list,
         selected,
+        launch_args: &game.launch_args,
     })
     .map_err(|err| err.to_string())?;
     let pid = spawn_process(&plan).map_err(|err| err.to_string())?;

@@ -16,16 +16,54 @@
       "installDirName": "FridayNightFights",
       "executable": "FridayNightFights.exe",
       "serversConfig": "Config/Servers.ini",
-      "serversKey": "friday-night-fights",
-      "preserve": ["Saved/SaveGames", "Saved/Config"],
+      "serversKey": "friday-night-fights-arena",
+      "preserve": [
+        "Saved/SaveGames",
+        "Saved/Config"
+      ],
       "source": {
         "type": "github-release",
         "owner": "uXa-Sloppy",
         "repo": "FridayNightFights-Releases",
-        "assetContains": ["Client", "Win64"],
+        "assetContains": [
+          "Client",
+          "Win64"
+        ],
         "assetPattern": "",
         "includePrereleases": true
-      }
+      },
+      "launchArgs": [
+        "-GameMode=Arena"
+      ]
+    },
+    {
+      "id": "tno-emerald-shroud",
+      "name": "TNO: Isles of the Emerald Shroud",
+      "kind": "unreal-client",
+      "thumbnail": "/art/fnf-thumb.jpg",
+      "hero": "/art/fnf-hero.jpg",
+      "installDirName": "FridayNightFights",
+      "executable": "FridayNightFights.exe",
+      "serversConfig": "Config/Servers.ini",
+      "serversKey": "tno-emerald-shroud",
+      "preserve": [
+        "Saved/SaveGames",
+        "Saved/Config"
+      ],
+      "source": {
+        "type": "github-release",
+        "owner": "uXa-Sloppy",
+        "repo": "FridayNightFights-Releases",
+        "assetContains": [
+          "Client",
+          "Win64"
+        ],
+        "assetPattern": "",
+        "includePrereleases": true
+      },
+      "launchArgs": [
+        "-GameMode=TNO"
+      ]
     },
     {
       "id": "grave-march",

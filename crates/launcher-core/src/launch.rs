@@ -21,6 +21,7 @@ pub struct ClientLaunch<'a> {
     pub servers_config_relative: &'a str,
     pub servers: &'a [ServerEntry],
     pub selected: &'a ServerEntry,
+    pub launch_args: &'a [String],
 }
 
 pub fn validate_server(server: &ServerEntry) -> Result<()> {
@@ -171,9 +172,16 @@ pub fn prepare_client_launch(spec: ClientLaunch<'_>) -> Result<PlayPlan> {
         .parent()
         .unwrap_or(spec.install_dir)
         .to_path_buf();
+    let mut args = vec![format_address(spec.selected), account_server_arg(spec.selected)];
+    for arg in spec.launch_args {
+        let trimmed = arg.trim();
+        if !trimmed.is_empty() {
+            args.push(trimmed.to_string());
+        }
+    }
     Ok(PlayPlan::Process {
         program,
-        args: vec![format_address(spec.selected), account_server_arg(spec.selected)],
+        args,
         working_dir,
     })
 }

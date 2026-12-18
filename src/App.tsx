@@ -194,6 +194,13 @@ export default function App() {
   const patching = Boolean(game && patchingId === game.id);
   const control = game ? playControl(game, status, patching) : { label: "CHECKING", disabled: true };
 
+  useEffect(() => {
+    if (!boot || !game) return;
+    const saved = boot.settings.selectedServer[game.id];
+    const next = saved ?? game.servers.find((server) => server.default)?.id ?? game.servers[0]?.id ?? "";
+    if (next) setServerId(next);
+  }, [boot, game]);
+
   const selectedServer = useMemo(() => {
     if (!game) return undefined;
     return game.servers.find((server) => server.id === serverId) ?? game.servers.find((server) => server.default) ?? game.servers[0];
